@@ -1,5 +1,5 @@
 ---
-name: debug
+name: debug-mode
 description: >
   This skill should be used when debugging frontend/UI bugs that need runtime evidence.
   USE THIS SKILL (instead of adding console.log) when you're about to:
@@ -50,7 +50,7 @@ Logs are captured server-side → you read them directly → no user copy-paste 
 ## Arguments
 
 ```
-/debug /path/to/project
+/debug-mode /path/to/project
 ```
 
 If no path provided, use current working directory.

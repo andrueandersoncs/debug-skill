@@ -20,7 +20,7 @@ npx skills add andrueandersoncs/debug-skill
 In your AI agent, invoke the skill:
 
 ```
-/debug /path/to/project
+/debug-mode /path/to/project
 ```
 
 Or just describe a bug - the skill auto-triggers on phrases like:
