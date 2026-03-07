@@ -61,11 +61,11 @@ The debug server is a Bun CLI with two subcommands:
 
 ```bash
 # Start the log server (auto-detects if already running)
-bun scripts/cli.ts serve /path/to/project &
+bun scripts/cli.js serve /path/to/project &
 
 # Clean up log files
-bun scripts/cli.ts cleanup clear /path/to/project <session-id>   # truncate log
-bun scripts/cli.ts cleanup remove /path/to/project <session-id>  # delete log
+bun scripts/cli.js cleanup clear /path/to/project <session-id>   # truncate log
+bun scripts/cli.js cleanup remove /path/to/project <session-id>  # delete log
 ```
 
 **Environment variables:**
@@ -79,7 +79,7 @@ bun scripts/cli.ts cleanup remove /path/to/project <session-id>  # delete log
 **Step 1: Ensure server is running** (starts if needed, exits cleanly if already running):
 
 ```bash
-bun scripts/cli.ts serve /path/to/project &
+bun scripts/cli.js serve /path/to/project &
 ```
 
 Server outputs structured log:
@@ -173,7 +173,7 @@ debugLog('Function entry', { userId, score, typeScore: typeof score }, 'H1,H2');
 
 1. Clear logs:
    ```bash
-   bun scripts/cli.ts cleanup clear /path/to/project $SESSION_ID
+   bun scripts/cli.js cleanup clear /path/to/project $SESSION_ID
    ```
 
 2. Provide reproduction steps:
@@ -233,7 +233,7 @@ debugLog('Function entry', { userId, runId: 'post-fix' }, 'H1');
 
 ### Phase 7: Verify
 
-1. Clear logs: `bun scripts/cli.ts cleanup clear /path/to/project $SESSION_ID`
+1. Clear logs: `bun scripts/cli.js cleanup clear /path/to/project $SESSION_ID`
 2. User reproduces (bug should be gone)
 3. Compare before/after:
    ```
@@ -282,7 +282,7 @@ Remove instrumentation only after:
 1. Search for `#region debug` and remove all debug code.
 2. Remove the session log file:
    ```bash
-   bun scripts/cli.ts cleanup remove /path/to/project $SESSION_ID
+   bun scripts/cli.js cleanup remove /path/to/project $SESSION_ID
    ```
 
 ## Log Format
@@ -413,14 +413,14 @@ window.addEventListener('message', (e) => {
 
 ## Checklist
 
-- [ ] Server running (`bun scripts/cli.ts serve <dir> &`)
+- [ ] Server running (`bun scripts/cli.js serve <dir> &`)
 - [ ] Session created via `POST /session` - save the returned `session_id`
 - [ ] 3-5 hypotheses generated
 - [ ] 3-8 logs added, tagged with hypothesisId
-- [ ] Logs cleared before reproduction (`bun scripts/cli.ts cleanup clear <dir> <session-id>`)
+- [ ] Logs cleared before reproduction (`bun scripts/cli.js cleanup clear <dir> <session-id>`)
 - [ ] Reproduction steps provided
 - [ ] Each hypothesis evaluated (CONFIRMED/REJECTED/INCONCLUSIVE)
 - [ ] Fix based on evidence only
 - [ ] Before/after comparison done
 - [ ] Instrumentation removed after confirmation
-- [ ] Log file removed (`bun scripts/cli.ts cleanup remove <dir> <session-id>`)
+- [ ] Log file removed (`bun scripts/cli.js cleanup remove <dir> <session-id>`)

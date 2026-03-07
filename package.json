@@ -1,6 +1,6 @@
 {
   "name": "debug-skill",
-  "module": "index.ts",
+  "module": "scripts/cli.js",
   "type": "module",
   "author": "Andrue Anderson",
   "license": "MIT",
